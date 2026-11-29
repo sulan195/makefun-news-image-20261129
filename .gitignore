@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+entry-v*.png
+MATRIX.md
+news-image-20261129-kit/
+kit.tar.gz
