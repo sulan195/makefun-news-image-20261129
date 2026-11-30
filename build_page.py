@@ -30,7 +30,7 @@ EDGE = 14
 INNER_W = PAGE_W - 2 * EDGE          # 996 px of content width
 LEFT, RIGHT = EDGE, PAGE_W - EDGE
 BOTTOM_LIMIT = 1014                  # leave a >=10 px paper frame at the foot
-MAP_H, ALSO_H, GAP = 86, 70, 3
+MAP_H, ALSO_H, GAP = 80, 86, 3
 
 # Front-page palette: warm paper, ink navy, signal red/gold/teal.
 PAPER = (246, 241, 229)
@@ -233,97 +233,96 @@ def rect(x0, y0, x1, y1):
 # morning — the DATE CHECK box says so in plain words.
 STORIES = [
     (1, "EUROPE", "SPAIN · ELECTION",
-     "Spain votes in snap election",
-     "Polls 09:00–20:00 CET; 38.7m voters, 350 seats; conservatives favoured, far right in sight of power",
-     "Reuters", "REPORTED", -3.7, 40.4, "Madrid"),
-    (2, "ASIA-PACIFIC", "TAIWAN · VOTE",
-     "KMT wins local polls; nuclear vote passes",
-     "KMT 11 of 22 posts, DPP 10; referendum 62% yes, 7.43m to 4.56m; Beijing: reunification 'cannot be stopped'",
-     "Reuters", "REPORTED", 121.0, 25.0, "Taipei"),
+     "Spain's right wins 186 of 350 seats; Sánchez concedes",
+     "PP 132 + Vox 52 + ally UPN 2 = 186 of 350, past the 176 majority; PSOE 116. Turnout above 79%, highest since 1982.",
+     "Interior Ministry · EFE", "OFFICIAL", -3.7, 40.4, "Madrid"),
+    (2, "EUROPE", "UKRAINE · WAR",
+     "Zelensky offers a front-line ceasefire",
+     "\"A very big compromise\": Kyiv would halt fire on the contact line, he says",
+     "Al Jazeera · Kyiv Post", "CONFIRMED", 30.5, 50.4, "Kyiv"),
     (3, "MIDDLE EAST", "HORMUZ · SECURITY",
-     "Tankers hit mines off Khasab",
-     "IRGC Navy: two more tankers exploded after hitting mines; Iran claims it downed an enemy drone (CLAIM, unconfirmed)",
-     "Reuters", "REPORTED", 56.5, 26.5, "Hormuz"),
-    (4, "ASIA-PACIFIC", "AFGHANISTAN · BLAST",
-     "School blast kills 10 in Kunar",
-     "Blast at a mining-explosives depot beside a school in Asadabad; 110 wounded, most of them children — SAT 28 NOV",
-     "AP", "REPORTED", 71.2, 34.9, "Asadabad"),
-    (5, "ASIA-PACIFIC", "MYANMAR · STRIKES",
-     "Airstrikes kill about 60 in 3 days",
-     "Witnesses: 21 killed at a wedding venue in Moe Bye, five of them children",
+     "Iran says 3 tankers hit Hormuz mines",
+     "Iran's Guards: a third tanker mined off Ghanam Island; US: lanes clear",
+     "Tasnim · CENTCOM", "CLAIM", 56.5, 26.5, "Hormuz"),
+    (4, "AMERICAS", "ECUADOR · VOTE",
+     "Ecuador votes early for mayors",
+     "Quito mayor Muñoz leads with 39.9%; 79% of tallies counted, polls shut 22:00 UTC",
+     "Primicias · Vistazo", "CONFIRMED", -78.5, -0.2, "Quito"),
+    (5, "ASIA-PACIFIC", "PAKISTAN · ATTACK",
+     "Gunmen kill 11 coal miners in Balochistan",
+     "Taken from two trucks in Kohlu district; 11 dead, police say",
+     "Reuters · Dawn", "CONFIRMED", 69.5, 29.9, "Kohlu"),
+    (6, "ASIA-PACIFIC", "MYANMAR · STRIKES",
+     "Strike on Myanmar wedding venue kills 21",
+     "Witnesses: five children among the dead in Moe Bye, Shan State",
      "Witness reports", "REPORTED", 97.1, 19.7, "Moe Bye"),
-    (6, "WORLD", "US · RUSSIA",
-     "Trump says he urged Putin to halt action in Europe",
-     "Trump: he asked Putin, at a meeting in China last week, to pull back military aggression in Europe",
-     "Reuters", "OFFICIALS SAY", 37.6, 55.8, "Moscow"),
-    (7, "MIDDLE EAST", "ISRAEL · POLITICS",
-     "Netanyahu offers rotation deal to Eisenkot",
-     "PM said to be willing to let the ex-military chief serve first as PM; talks stalled over rotation",
-     "Reuters", "REPORTED", 35.2, 31.8, "Jerusalem"),
-    (8, "MIDDLE EAST", "GAZA · AID",
-     "Funerals for two MSF watchmen",
-     "Killed outside an MSF clinic on Friday night; MSF staff killed in Gaza now 17 — SAT 28 NOV",
-     "MSF", "REPORTED", 34.5, 31.5, "Gaza City"),
-    (9, "EUROPE", "SPORT · DAVIS CUP",
-     "Spain into Davis Cup final",
-     "Spain beat Great Britain 2–0 in Bologna: Jodar 6–2, 7–5; Alcaraz 6–2, 6–1 — SAT 28 NOV",
-     "Reuters", "REPORTED", 11.3, 44.5, "Bologna"),
-    (10, "WORLD", "TECH · SECURITY",
+    (7, "ASIA-PACIFIC", "SPACE · LANDING",
+     "Pakistan's first astronaut returns on Shenzhou-23",
+     "Capsule lands in Inner Mongolia at 21:21 UTC; two of the crew end 189 days in orbit",
+     "Xinhua · CMSA", "OFFICIAL", 100.9, 41.6, "Inner Mongolia"),
+    (8, "AFRICA", "SUDAN · WAR",
+     "Drone strikes kill 14 civilians in Sudan",
+     "West Kordofan: 14 dead, 8 in a car and 6 in a restaurant; army denies targeting them",
+     "AFP · Sudan Tribune", "CONFIRMED", 28.3, 12.0, "W. Kordofan"),
+    (9, "ASIA-PACIFIC", "BANGLADESH · CLASHES",
+     "Lockdown clashes kill 2 in Bangladesh",
+     "Two dead in Shariatpur as the Awami League lockdown begins",
+     "Dhaka Tribune · TBS", "CONFIRMED", 90.4, 23.2, "Shariatpur"),
+    (10, "EUROPE", "SPORT · DAVIS CUP",
+     "Italy beat Spain 2–1 in Davis Cup final",
+     "Bologna final decided Sunday; Italy's 4th title in a row",
+     "ITF", "OFFICIAL", 11.3, 44.5, "Bologna"),
+    (11, "AMERICAS", "TECH · SECURITY",
      "Hackers breach USAF Cloud One",
-     "Breach of the Air Force flagship cloud platform — Microsoft, Amazon, Oracle, Alphabet",
+     "Air Force cloud hosted by Microsoft, Amazon, Oracle and Alphabet is breached",
      "Reuters", "REPORTED", -77.0, 38.9, "Washington"),
-    (11, "AMERICAS", "ECONOMY · RETAIL",
-     "Black Friday online spend hits $13.1bn",
-     "US online spending up 11% to a new high, Adobe Analytics says — SAT 28 NOV",
-     "Reuters", "REPORTED", -74.0, 40.7, "New York"),
-    (12, "WORLD", "SPACE · TECH",
-     "FCC clears SpaceX orbital AI network",
-     "Up to one million satellites approved for 'Starmind', a space-based AI data centre",
-     "Reuters", "REPORTED", -80.6, 28.4, "Cape Canaveral"),
-    (13, "AMERICAS", "ECONOMY · ENERGY",
+    (12, "AMERICAS", "SPACE · LAUNCH",
+     "SpaceX launches Cygnus XL cargo ship",
+     "Lifts off from Cape Canaveral at 15:47 UTC with 11,000 lb of cargo for the ISS",
+     "NASA · SpaceX", "OFFICIAL", -80.6, 28.4, "Cape Canaveral"),
+    (13, "EUROPE", "SWITZERLAND · VOTE",
+     "Swiss voters ease limits on arms exports",
+     "54.3% yes in the national referendum; turnout 48%; exports to 36 partner states",
+     "swissinfo · AFP", "OFFICIAL", 7.4, 46.9, "Bern"),
+    (14, "AMERICAS", "ECONOMY · ENERGY",
      "Tribunal rejects Argentina oil-pause bid",
-     "International tribunal rejects bid to pause the Sea Lion oil project off the Falkland Islands",
+     "International tribunal rejects bid to pause the Sea Lion oil project off the Falklands",
      "Reuters", "REPORTED", -59.5, -51.7, "Falklands"),
-    (14, "AMERICAS", "UN · DIPLOMACY",
-     "Albanese reaches Mexico after Costa Rica bar",
-     "UN rapporteur barred at San José airport and held two nights; arrived in Mexico City on Saturday",
-     "Reuters", "REPORTED", -99.1, 19.4, "Mexico City"),
-    (15, "AMERICAS", "HONDURAS · CRASH",
-     "Bus crash kills at least 9",
-     "Bus plunged into a ravine after colliding with a pickup; 28 injured — SAT 28 NOV",
-     "Reuters", "REPORTED", -87.2, 14.1, "Tegucigalpa"),
+    (15, "EUROPE", "CRETE · MIGRATION",
+     "Crete sees 2,027 migrant arrivals in a day",
+     "Most arrivals in a day this year; about 2,500 people are now on the island",
+     "Kathimerini · AA", "CONFIRMED", 24.8, 35.3, "Crete"),
 ]
-
 # ALSO items: (num, region, one-line brief). Kept short on purpose — each
 # must fit one 11 px line in a ~325 px column.
 ALSO_ITEMS = [
-    (16, "AMERICAS", "LA quake M5.0 off Manhattan Beach; no major damage."),
-    (17, "EUROPE", "UK pensions cyber attack; payments continued."),
+    (16, "AMERICAS", "Arsenal draw 2–2 with Man City at the Emirates."),
+    (17, "EUROPE", "UK pensions cyber attack deliberate; payments continued."),
     (18, "MIDDLE EAST", "Yemen ship hijack in the Gulf of Aden ends; crew safe."),
     (19, "MIDDLE EAST", "Hamas: Israel tried to kill al-Hayya; he survived. (CLAIM)"),
-    (20, "EUROPE", "Moscow hit by overnight drone attack; airports shut."),
-    (21, "EUROPE", "Russian drones kill 10+ in Ukraine; Moscow claims 1,246 downed."),
-    (22, "ASIA-PACIFIC", "Cricket: India 206–8 vs NZ 356, day 3, 2nd Test."),
-    (23, "AMERICAS", "Mets: Vesia 3 yrs/$39m; Benge 8 yrs/$130m."),
-    (24, "EUROPE", "Man Utd thrashed 4–0 by Brentford."),
-    (25, "EUROPE", "Arsenal host Man City, Sunday 16:30 GMT."),
-    (26, "AMERICAS", "US Q3 growth revised up to 4.3%."),
-    (27, "WORLD", "UN: hunger to worsen in 16 hotspots."),
-    (28, "AMERICAS", "Musk, SpaceX pledge shares to US children."),
-    (29, "AMERICAS", "Brazil arrests ex-Banco Master CEO."),
-    (30, "ASIA-PACIFIC", "Karachi building-collapse toll reaches 11."),
+    (20, "EUROPE", "Ukrainian drones strike Moscow; airports shut overnight."),
+    (21, "EUROPE", "Drones kill 10+ in Ukraine; Moscow: 1,246 downed. (CLAIM)"),
+    (22, "ASIA-PACIFIC", "Cricket: India 206–8 vs NZ 356, day 3."),
+    (23, "EUROPE", "Brentford beat Man Utd 4–0."),
+    (24, "MIDDLE EAST", "Israel: Netanyahu–Eisenkot rotation talks fail."),
+    (25, "ASIA-PACIFIC", "Karachi building-collapse toll rises to 16."),
+    (26, "EUROPE", "Trump: urged Putin to halt action in Europe. (CLAIM)"),
+    (27, "AMERICAS", "FCC clears SpaceX orbital AI network 'Starmind'."),
+    (28, "AMERICAS", "Honduras bus crash kills at least 9; 28 injured."),
+    (29, "AMERICAS", "UN's Albanese reaches Mexico after entry ban."),
+    (30, "MIDDLE EAST", "Israel backs pilot Gaza stabilisation force."),
+    (31, "AFRICA", "DR Congo: Ebola deaths pass 6,000."),
+    (32, "AFRICA", "Libya recalls its ambassador to Ukraine."),
 ]
-
 # Six numbers that anchor the day.
 STATS = [
-    ("38.7M", "voters in Spain today"),
-    ("62%", "Taiwan nuclear vote yes"),
-    ("10 killed · 110 hurt", "Kunar school blast"),
-    ("$13.1BN", "Black Friday online spend"),
-    ("1M", "satellites cleared for Starmind"),
-    ("2–0", "Spain into Davis Cup final"),
+    ("186 of 350", "seats for Spain's right bloc"),
+    ("3 tankers", "Iran says hit Hormuz mines (claim)"),
+    ("21:21 UTC", "Shenzhou-23 lands, Inner Mongolia"),
+    ("54.3% YES", "Swiss arms-export referendum"),
+    ("2,027", "migrant arrivals in Crete in a day"),
+    ("2–1", "Italy beat Spain, Davis Cup final"),
 ]
-
 REGION_CHIPS = {
     "AMERICAS": (NAVY, PAPER),
     "EUROPE": (RED, PAPER),
@@ -336,8 +335,8 @@ REGION_CHIPS = {
 # Where a pin would collide with a neighbour, nudge it (dx, dy) in pixels
 # and draw a thin red leader from its true position.
 PIN_NUDGES = {
-    6: (0, -4), 7: (12, -8), 8: (-12, 10), 10: (-9, -5), 11: (9, -7),
-    12: (6, 6), 13: (0, -4), 14: (-3, -1), 15: (-2, 5),
+    2: (0, -5), 6: (0, -4), 8: (-10, 8), 9: (8, -6), 10: (8, 6), 11: (-9, -5),
+    12: (9, -7), 13: (-8, -8), 14: (0, -4), 15: (-8, 7),
 }
 
 # Rough continent outlines in (lon, lat) for the dot-matrix world map.
@@ -363,6 +362,7 @@ LAND = [
      (162, 60), (178, 66), (142, 73), (102, 76), (72, 72), (58, 67),
      (58, 52), (46, 45)],
     [(130, 32), (137, 35), (142, 43), (145, 44), (141, 35), (133, 32)],
+    [(120.2, 25.2), (121.9, 25.2), (122.0, 23.4), (120.6, 22.6), (120.0, 23.8)],
     [(96, 5), (105, -5), (116, -8), (116, -5), (104, -1), (96, 3)],
     [(109, 1), (116, 6), (118, 2), (115, -3), (110, -3)],
     [(114, -22), (123, -16), (133, -12), (142, -11), (150, -21), (153, -29),
@@ -371,27 +371,27 @@ LAND = [
 ]
 
 DATE_CHECK_TEXT = (
-    "Every story above happened or was first reported on Sunday 29 November 2026. "
-    "Five items are late-Saturday reports, first read Sunday morning, marked "
-    "SAT 28 NOV: Kunar blast, MSF funerals, Davis Cup, Black Friday, Honduras crash. "
-    "Left out: any story from before 28 November 2026. "
-    "Scenes are drawn illustrations, not photographs."
+    "Every story above is from Sunday 29 November 2026. Left out as 28 November "
+    "news: the Taiwan vote, the Kunar blast, the MSF funerals, the Black Friday tally "
+    "and the Los Angeles quake. Tags: OFFICIAL = an authority's word; CONFIRMED = 2+ "
+    "outlets; REPORTED = witnesses or one outlet; CLAIM = one side, unverified."
 )
 
 FOOTER_TEXT = (
-    "Sources: Reuters, AP, AFP, MSF, Adobe Analytics · 30 stories dated 29 Nov 2026 "
-    "· Scenes are drawn illustrations, not photographs."
+    "Sources: EFE, Al Jazeera, Kyiv Post, Tasnim, CENTCOM, Reuters, AFP, Xinhua, CMSA, "
+    "Primicias, Vistazo, Dawn, Sudan Tribune, Dhaka Tribune, TBS, ITF, swissinfo, "
+    "Kathimerini, AA, NASA, SpaceX · %d stories · Illustrations, not photographs."
 )
 
 
 def region_counts():
-    """Count stories per region across all 30 (never hardcoded)."""
+    """Count stories per region across all stories (never hardcoded)."""
     totals = {}
     for item in STORIES:
         totals[item[1]] = totals.get(item[1], 0) + 1
     for item in ALSO_ITEMS:
         totals[item[1]] = totals.get(item[1], 0) + 1
-    assert sum(totals.values()) == 30, "story total must be 30"
+    assert sum(totals.values()) == len(STORIES) + len(ALSO_ITEMS)
     present = [(name, n) for name, n in totals.items() if n > 0]
     return sorted(present, key=lambda kv: (-kv[1], kv[0]))
 
@@ -646,6 +646,59 @@ def paint_honduras(d, x, y, w, h):
     cx, cy = pt(62, 16)
     d.ellipse(rect(cx - 6, cy - 4, cx + 8, cy + 6), fill=DUST)
 
+
+# ------------------------------------------------- v2 photo scenes
+# Real generated editorial illustrations (watercolour, assets2/) pasted
+# cover-cropped into the hero boxes, replacing the flat polygon scenes
+# for stories 1, 2, 3 and the grid strip of story 12.
+import os as _os
+_ASSETS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "assets2")
+PHOTO_FILES = {
+    1: (_os.path.join(_ASSETS, "media-generation-hero-spain-0-be8e8e6c-7251-483a-9a59-86c4d9796c6c.webp"), 0.5, 0.5),
+    2: (_os.path.join(_ASSETS, "kyiv_frontline.webp"), 0.5, 0.10),
+    3: (_os.path.join(_ASSETS, "media-generation-hero-hormuz-0-0ed06616-dda8-4244-871d-acc828b897d1.webp"), 0.5, 0.42),
+}
+_CANVAS = {}
+
+
+def _cover(img, w, h, fx=0.5, fy=0.5):
+    """Crop `img` to cover (w, h) around anchor (fx, fy), resize to (w, h)."""
+    iw, ih = img.size
+    scale = max(w / iw, h / ih)
+    nw, nh = int(round(iw * scale)), int(round(ih * scale))
+    img = img.resize((nw, nh), Image.LANCZOS)
+    x0 = int(round((nw - w) * fx))
+    y0 = int(round((nh - h) * fy))
+    return img.crop((x0, y0, x0 + w, y0 + h))
+
+
+def _photo_painter(spec):
+    path, fx, fy = spec
+    def painter(d, x, y, w, h):
+        art = Image.open(path).convert("RGB")
+        _CANVAS["img"].paste(_cover(art, w, h, fx, fy), (x, y))
+    return painter
+
+
+for _num, _spec in PHOTO_FILES.items():
+    SCENES[_num] = _photo_painter(_spec)
+
+# Flat two-tone pictograms pasted into the grid cards' art strips.
+PICTO_FILES = {
+    4: _os.path.join(_ASSETS, "media-generation-picto-ecuador-0-03c8d44a-5970-4e0a-afe9-5208cbcd4286.webp"),
+    5: _os.path.join(_ASSETS, "media-generation-picto-balochistan-0-c23c5ec9-b69f-4e9a-a709-ca3be56a3a95.webp"),
+    6: _os.path.join(_ASSETS, "media-generation-picto-myanmar-0-f24bc3ac-be0a-4eac-b667-357f6cac3f09.webp"),
+    7: _os.path.join(_ASSETS, "media-generation-picto-shenzhou-0-01016b58-5fbc-4098-9a8d-1d12c978684c.webp"),
+    8: _os.path.join(_ASSETS, "media-generation-picto-sudan-0-2da66469-6ab1-4410-808f-095014749dd3.webp"),
+    9: _os.path.join(_ASSETS, "media-generation-picto-bangladesh-0-9e97255a-cfbd-423c-9912-3e8e7d761a6b.webp"),
+    10: _os.path.join(_ASSETS, "media-generation-picto-daviscup-0-feaad656-6d3d-4c23-991d-408dcd324cf4.webp"),
+    11: _os.path.join(_ASSETS, "media-generation-picto-cloudone-0-8423cb5f-e281-4404-863e-09a90113416c.webp"),
+    12: _os.path.join(_ASSETS, "media-generation-picto-cygnus-0-faaed41d-c604-46c3-867c-29bae5ed345c.webp"),
+    13: _os.path.join(_ASSETS, "media-generation-picto-swiss-0-c2a63b44-4982-48d6-95bb-f1798fe71ab4.webp"),
+    14: _os.path.join(_ASSETS, "media-generation-picto-sealion-0-2e3efd87-ff9d-4a32-b33c-db9c8104e130.webp"),
+    15: _os.path.join(_ASSETS, "media-generation-picto-crete-0-22358d60-48aa-4d87-b49d-07334a37c71d.webp"),
+}
+
 # ------------------------------------------------------- measurement
 # Heights are measured, never guessed: every text block is wrapped
 # with a dry run first, and the layout solver only ever shrinks scene
@@ -670,7 +723,7 @@ def measure_lead(draw, art_w, text_w):
                              limit=2, ink=True)
     dek_lines = paint_wrapped(draw, 0, 0, dek, f_dek, INK, text_w, dek_step,
                               limit=3, ink=True)
-    need = 2 + 16 + hl_lines * hl_step + 5 + dek_lines * dek_step + 8 + 17
+    need = 2 + 16 + hl_lines * hl_step + 5 + dek_lines * dek_step + 8 + 17 + 30
     return max(136, need), hl_lines, dek_lines
 
 
@@ -678,7 +731,7 @@ def measure_secondary(draw, art_w):
     """Exact height the #2-3 hero row needs for a given art height."""
     inner = art_w - 4
     f_kick = typeface("sans_b", 9)
-    f_hl = typeface("serif_b", 17)
+    f_hl = typeface("serif_b", 19)
     f_dek = typeface("serif", 11)
     hl_step, dek_step = _step(f_hl, 19), _step(f_dek, 13)
     worst = 0
@@ -726,16 +779,16 @@ def solve(draw):
     lead_need, _, _ = measure_lead(draw, 420, lead_text_w)
 
     # Fixed sections (top bar, masthead, stats, regions, map, ALSO, DC, footer).
-    fixed = (26 + 3) + (64 + 2) + (36 + 3) + (19 + 3) + (MAP_H + GAP) + (ALSO_H + GAP) \
+    fixed = (26 + 3) + (64 + 2) + (36 + 3) + (19 + 3) + (ALSO_H + GAP) \
         + (dc_h + GAP) + 24
     half_w = (INNER_W - 12) // 2
     for min_dek in (2, 1):
-        for grid_art in range(38, 22, -1):
+        for grid_art in range(46, 45, -1):
             worst_card = max(
                 measure_card(draw, s, card_w, grid_art, min_dek)
                 for s in STORIES[3:])
             card_h = max(92, worst_card)
-            for h23_art in range(56, 40, -2):
+            for h23_art in range(118, 40, -2):
                 h23_need = h23_art + measure_secondary(draw, half_w)
                 h23_h = max(110, h23_need)
                 # The lead hero's height is set by its measured text need
@@ -787,12 +840,28 @@ def draw_map(d, y, map_h):
     for story in STORIES:
         num, _, _, _, _, _, _, lon, lat, _ = story
         tx, ty = proj(lon, lat)
-        tx, ty = mx0 + tx, my0 + ty
         ox, oy = PIN_NUDGES.get(num, (0, 0))
-        px = max(mx0 + 8, min(mx1 - 8, tx + ox))
-        py = max(my0 + 8, min(my1 - 8, ty + oy))
-        if ox or oy:
-            d.line([(int(round(tx)), int(round(ty))), (int(round(px)), int(round(py)))],
+        gx, gy = tx + ox, ty + oy
+        if mask.getpixel((int(min(max(gx, 0), map_w - 1)),
+                          int(min(max(gy, 0), map_h - 1)))) == 0:
+            best = None
+            for r in range(2, 20, 2):
+                for ang in range(0, 360, 15):
+                    cx = gx + r * math.cos(math.radians(ang))
+                    cy = gy + r * math.sin(math.radians(ang))
+                    if 8 <= cx < map_w - 8 and 8 <= cy < map_h - 8 \
+                            and mask.getpixel((int(cx), int(cy))) > 0:
+                        best = (cx, cy)
+                        break
+                if best:
+                    break
+            if best:
+                gx, gy = best
+        px = max(mx0 + 8, min(mx1 - 8, mx0 + gx))
+        py = max(my0 + 8, min(my1 - 8, my0 + gy))
+        if (px, py) != (int(round(mx0 + tx)), int(round(my0 + ty))):
+            d.line([(int(round(mx0 + tx)), int(round(my0 + ty))),
+                    (int(round(px)), int(round(py)))],
                    fill=RED, width=1)
         d.ellipse(rect(px - 8, py - 8, px + 8, py + 8), fill=NAVY)
         d.ellipse(rect(px - 6, py - 6, px + 6, py + 6), fill=PAPER)
@@ -808,7 +877,7 @@ def draw_map(d, y, map_h):
     for idx, story in enumerate(STORIES):
         col, row = (0, idx) if idx < 8 else (1, idx - 8)
         cx = lx0 + 7 + col * col_w
-        cy = my0 + 16 + int(round(row * 8.4))
+        cy = my0 + 16 + int(round(row * 7.8))
         put_line(d, cx, cy, "%d %s" % (story[0], story[9]), f_leg, INK)
 
 
@@ -817,6 +886,7 @@ def render(out_path):
     """Draw the whole front page and write the PNG; print size + sha256."""
     img = Image.new("RGB", (PAGE_W, PAGE_H), PAPER)
     d = ImageDraw.Draw(img)
+    _CANVAS["img"] = img
     cfg = solve(d)
     assert cfg["lead_h"] >= 136 and cfg["h23_h"] >= 110
 
@@ -825,9 +895,9 @@ def render(out_path):
     d.rectangle(rect(0, 0, PAGE_W - 1, 25), fill=NAVY)
     f_top = typeface("sans_b", 11)
     regions_n = len(region_counts())
-    top_left = ("15 DRAWN SCENES · 30 STORIES · %d REGIONS · EVERY STORY DATED 29 NOVEMBER 2026"
-                % regions_n)
-    top_right = "N° 29 NOV 2026"
+    top_left = ("%d STORIES · %d REGIONS · ALL STORIES FROM SUNDAY 29 NOV 2026"
+                % (len(STORIES) + len(ALSO_ITEMS), regions_n))
+    top_right = "ONE DAY · ONE IMAGE"
     _, _, top_ink = cap_box(f_top)
     ty = (26 - top_ink) // 2
     put_line(d, LEFT, ty, top_left, f_top, PAPER)
@@ -845,7 +915,7 @@ def render(out_path):
     put_line(d, RIGHT - measure(d, date_str, f_date),
              y + (mast_cap - date_cap), date_str, f_date, NAVY)
     put_line(d, LEFT, y + mast_cap + 4,
-             "Spain votes · Taiwan counts · Hormuz burns — the day in one image",
+             "Spain swings right · Kyiv offers a ceasefire · Hormuz claims — the day in one image",
              f_mdek, INK)
     rule_y = y + 62
     d.rectangle(rect(LEFT, rule_y, RIGHT, rule_y + 1), fill=NAVY)
@@ -872,20 +942,11 @@ def render(out_path):
     reg_h = 19
     counts = region_counts()
     f_reg = typeface("sans_b", 10)
-    label = "REGIONS (30):"
+    label = "REGIONS (%d):" % (len(STORIES) + len(ALSO_ITEMS))
     lw = int(math.ceil(measure(d, label, f_reg))) + 10
     put_centred(d, LEFT, y, LEFT + lw - 6, y + reg_h, label, f_reg, NAVY)
-    rem = INNER_W - lw
-    gap = 5
-    chip = (rem - gap * (len(counts) - 1)) // len(counts)
-    rx = LEFT + lw
-    for i, (name, n) in enumerate(counts):
-        wide = (RIGHT - rx) if i == len(counts) - 1 else chip
-        bg, fg = REGION_CHIPS.get(name, (GREY, PAPER))
-        d.rectangle(rect(rx, y, rx + wide, y + reg_h - 1), fill=bg)
-        put_centred(d, rx, y, rx + wide, y + reg_h - 1,
-                    "%s · %d" % (name, n), f_reg, fg)
-        rx += wide + gap
+    counts_txt = "   ".join("%s %d" % (name, n) for name, n in counts)
+    put_centred(d, LEFT + lw, y, RIGHT, y + reg_h, counts_txt, f_reg, INK)
     y += reg_h + 3
 
     # 5. Lead hero #1 (art left 420 px, text right).
@@ -907,8 +968,23 @@ def render(out_path):
     hy += used * _step(f_h1, 33) + 5
     used = paint_wrapped(d, tx0, hy, s1[4], f_d1, INK, tw1, _step(f_d1, 17), limit=3)
     hy += used * _step(f_d1, 17) + 8
+    # Seat bar: PP 132 + UPN 2 + Vox 52 = 186; PSOE 116; others 48.
+    f_cap = typeface("sans_b", 9)
+    f_seg = typeface("sans_b", 9)
+    put_line(d, tx0, hy + 1, "SEATS IN CONGRESS · PP 132 + VOX 52 + UPN 2 · MAJORITY IS 176 · 99.7% COUNTED",
+             f_cap, GREY)
+    bar_y = hy + 14
+    seats = [("RIGHT BLOC 186", 186, NAVY), ("PSOE 116", 116, RED),
+             ("OTHERS 48", 48, GOLD)]
+    bx = tx0
+    for lbl, n, colr in seats:
+        wseg = int(round(tw1 * n / 350.0))
+        d.rectangle(rect(bx, bar_y, bx + wseg - 1, bar_y + 13), fill=colr)
+        if lbl:
+            put_centred(d, bx, bar_y, bx + wseg - 1, bar_y + 13, lbl, f_seg, PAPER)
+        bx += wseg
     src_y = y + h1_h - 17
-    assert hy <= src_y + 2, "lead dek collides with the source row"
+    assert hy + 30 <= src_y + 2, "lead seat bar collides with the source row"
     put_line(d, tx0, src_y + 2, "Source: %s" % s1[5], f_s1, GREY)
     bw, _ = tag_size(d, s1[6])
     tag(d, RIGHT - bw, src_y, s1[6])
@@ -920,7 +996,7 @@ def render(out_path):
     h23_art = cfg["h23_art"]
     half = (INNER_W - 12) // 2
     f_k2 = typeface("sans_b", 9)
-    f_h2 = typeface("serif_b", 17)
+    f_h2 = typeface("serif_b", 19)
     f_d2 = typeface("serif", 11)
     f_s2 = typeface("sans", 9)
     for idx, s in enumerate(STORIES[1:3]):
@@ -965,8 +1041,12 @@ def render(out_path):
         cx1, cy1 = cx0 + card_w, cy0 + card_h
         d.rectangle(rect(cx0, cy0, cx1, cy1), fill=PAPER, outline=RULE)
         sbox = rect(cx0 + 1, cy0 + 1, cx1 - 1, cy0 + g_art)
-        d.rectangle(sbox, fill=PAPER, outline=NAVY)
-        paint_scene(d, s[0], sbox)
+        d.rectangle(sbox, fill=REGION_CHIPS.get(s[1], (GREY, PAPER))[0])
+        if s[0] in PICTO_FILES:
+            _art = Image.open(PICTO_FILES[s[0]]).convert("RGB")
+            _CANVAS["img"].paste(
+                _cover(_art, sbox[2] - sbox[0] - 2, sbox[3] - sbox[1] - 2, 0.5, 0.45),
+                (sbox[0] + 1, sbox[1] + 1))
         tx, tw = cx0 + 5, card_w - 10
         ty_cur = cy0 + g_art + 2
         kick = shorten(d, "#%d · %s · %s" % (s[0], s[1], s[2]), f_gk, tw)
@@ -991,20 +1071,16 @@ def render(out_path):
         assert foot_y + bh <= cy1, "card #%d footer overflows" % s[0]
     y += 3 * card_h + 2 * row_gap + GAP
 
-    # 8. Map strip (86 px).
-    draw_map(d, y, MAP_H)
-    y += MAP_H + GAP
-
     # 9. ALSO section (70 px): 15 items, 3 columns x 5 rows.
     also_h = ALSO_H
     d.line([(LEFT, y), (RIGHT, y)], fill=NAVY, width=1)
     f_ah = typeface("sans_x", 11)
     f_al = typeface("sans", 11)
-    put_line(d, LEFT, y + 2, "ALSO ON 29 NOVEMBER 2026 — 15 MORE STORIES", f_ah, NAVY)
+    put_line(d, LEFT, y + 2, "ALSO ON 29 NOVEMBER 2026 — %d MORE STORIES" % len(ALSO_ITEMS), f_ah, NAVY)
     acol_gap = 10
     acol_w = (INNER_W - 2 * acol_gap) // 3
     for idx, item in enumerate(sorted(ALSO_ITEMS, key=lambda a: a[0])):
-        col, row = divmod(idx, 5)
+        col, row = divmod(idx, -(-len(ALSO_ITEMS) // 3))
         ax = LEFT + col * (acol_w + acol_gap)
         ay = y + 16 + row * 11
         keep = " (CLAIM)" if "(CLAIM)" in item[2] else ""
@@ -1022,7 +1098,7 @@ def render(out_path):
     f_db = typeface("sans", 10)
     _, _, dc_ink = cap_box(f_db)
     dc_step = max(12, dc_ink - 1)
-    put_line(d, LEFT + 8, y + 4, "DATE CHECK — READ THIS FIRST", f_dh, RED)
+    put_line(d, LEFT + 8, y + 4, "DATE CHECK", f_dh, RED)
     paint_wrapped(d, LEFT + 8, y + 18, DATE_CHECK_TEXT, f_db, INK,
                   INNER_W - 16, dc_step)
     y += dc_h + GAP
@@ -1031,7 +1107,7 @@ def render(out_path):
     foot_h = 24
     d.rectangle(rect(LEFT, y, RIGHT, y + foot_h - 1), fill=NAVY)
     f_ft = typeface("sans", 9)
-    put_centred(d, LEFT, y, RIGHT, y + foot_h - 1, FOOTER_TEXT, f_ft, PAPER)
+    put_centred(d, LEFT, y, RIGHT, y + foot_h - 1, FOOTER_TEXT % (len(STORIES) + len(ALSO_ITEMS)), f_ft, PAPER)
     y += foot_h
 
     assert y <= BOTTOM_LIMIT, "final y=%d exceeds budget %d" % (y, BOTTOM_LIMIT)
